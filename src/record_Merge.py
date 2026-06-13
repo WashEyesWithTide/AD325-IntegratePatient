@@ -5,7 +5,7 @@ from typing import Optional
 
 @dataclass
 class PatientRecord:
-    ssn: str          # e.g. "123-45-6789"
+    ssn: str
     age: int
     full_name: str
     next: Optional[PatientRecord] = None
@@ -18,10 +18,7 @@ def merge_sorted_lists(
     l1: Optional[PatientRecord],
     l2: Optional[PatientRecord],
 ) -> Optional[PatientRecord]:
-    """
-    Merge two SSN-sorted linked lists of patient records into
-    one sorted list.  Runs in O(m+n) time, O(1) extra space.
-    """
+
     sentinel = PatientRecord(ssn="", age=0, full_name="")
     current = sentinel
 
@@ -34,15 +31,11 @@ def merge_sorted_lists(
             l2 = l2.next
         current = current.next
 
-    # Attach the remaining non-empty tail directly
     current.next = l1 if l1 is not None else l2
 
     return sentinel.next
 
-
-# ── helpers ──────────────────────────────────────────────
 def build_list(records: list[tuple]) -> Optional[PatientRecord]:
-    """Build a linked list from (ssn, age, name) tuples."""
     if not records:
         return None
     head = PatientRecord(*records[0])
@@ -54,7 +47,6 @@ def build_list(records: list[tuple]) -> Optional[PatientRecord]:
 
 
 def to_list(head: Optional[PatientRecord]) -> list[str]:
-    """Convert linked list to a list of SSN strings."""
     result, node = [], head
     while node:
         result.append(node.ssn)
